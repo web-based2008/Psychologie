@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Nafs · د. نفس</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --deep: #16213e;
+  --mid: #0f3460;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --cream: #f5f0e8;
+  --warm: #ede4d3;
+  --rose: #c97b84;
+  --sage: #7a9e7e;
+  --text: #2c2c3e;
+  --muted: #6b6b80;
+  --card-bg: rgba(255,255,255,0.93);
+  --border: rgba(201,168,76,0.18);
+  --shadow: 0 20px 60px rgba(22,33,62,0.1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* LTR override */
+body.ltr {
+  font-family: 'Lato', sans-serif;
+  direction: ltr;
+  text-align: left;
+}
+body.ltr .q-text,
+body.ltr .result-summary,
+body.ltr .advice-box,
+body.ltr h1 { font-family: 'Playfair Display', serif; }
+body.ltr .option-btn { text-align: left; }
+body.ltr .option-btn:hover { transform: translateX(4px); }
+body.ltr .q-context { border-right: none; border-left: 3px solid var(--gold); }
+body.ltr .advice-box::before { right: auto; left: 20px; }
+
+/* ── BG ── */
+.bg-layer {
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%,rgba(201,168,76,.08) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 80% at 85% 90%,rgba(15,52,96,.06) 0%,transparent 60%),
+    linear-gradient(165deg,#f5f0e8 0%,#ede4d3 40%,#e8dfc8 100%);
+}
+.bg-lines {
+  position:fixed;inset:0;z-index:0;opacity:.035;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 60px,var(--mid) 60px,var(--mid) 61px);
+}
+
+/* ── LANG SWITCHER ── */
+.lang-switcher {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  z-index: 200;
+  display: flex;
+  gap: 4px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 4px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  backdrop-filter: blur(8px);
+}
+body.ltr .lang-switcher { left: auto; right: 20px; }
+.lang-btn {
+  padding: 7px 16px;
+  border: none; border-radius: 99px;
+  font-size: .82rem; font-weight: 700;
+  cursor: pointer; transition: all .25s;
+  background: transparent; color: var(--muted);
+  letter-spacing: .5px;
+}
+.lang-btn.active {
+  background: linear-gradient(135deg,var(--mid),#1a4a7a);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(15,52,96,.25);
+}
+
+/* ── HEADER ── */
+header {
+  position:relative;z-index:10;
+  text-align:center;
+  padding: 70px 20px 36px;
+  animation: fadeDown .9s ease both;
+}
+.logo-symbol {
+  display:inline-flex;align-items:center;justify-content:center;
+  width:76px;height:76px;border-radius:50%;
+  background:linear-gradient(135deg,var(--mid),var(--gold));
+  margin-bottom:20px;
+  box-shadow:0 8px 32px rgba(15,52,96,.25);
+  animation:pulseRing 3s ease-in-out infinite;
+}
+@keyframes pulseRing{
+  0%,100%{box-shadow:0 8px 32px rgba(15,52,96,.25);}
+  50%{box-shadow:0 8px 48px rgba(201,168,76,.4);}
+}
+h1 {
+  font-family:'Amiri',serif;
+  font-size:clamp(2.2rem,5vw,3.2rem);
+  color:var(--deep);line-height:1.15;
+}
+body.ltr h1 { letter-spacing: -1px; }
+.subtitle {
+  font-size:.97rem;color:var(--muted);
+  margin-top:9px;font-weight:300;letter-spacing:.4px;
+}
+.divider {
+  display:flex;align-items:center;gap:14px;
+  max-width:280px;margin:18px auto 0;
+}
+.divider-line{flex:1;height:1px;background:var(--gold);opacity:.45;}
+.divider-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+
+/* ── CONTAINER ── */
+.container {
+  position:relative;z-index:5;
+  max-width:880px;margin:0 auto;
+  padding:0 22px 100px;
+}
+
+/* ── PROGRESS ── */
+.progress-wrap { margin-bottom: 36px; }
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.progress-label { font-size:.82rem;color:var(--muted); }
+.progress-pct {
+  font-size:.78rem;font-weight:700;
+  color:var(--gold);letter-spacing:1px;
+}
+.progress-bar-bg {
+  background:rgba(255,255,255,.65);
+  border-radius:99px;height:7px;
+  overflow:hidden;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.07);
+}
+.progress-bar-fill {
+  height:100%;
+  background:linear-gradient(90deg,var(--mid),var(--gold));
+  border-radius:99px;
+  transition:width .6s cubic-bezier(.34,1.56,.64,1);
+  width:0%;
+}
+
+/* ── QUESTION CARD ── */
+.question-card {
+  background:var(--card-bg);
+  border-radius:26px;
+  padding:48px 52px;
+  box-shadow:
+    0 2px 0 rgba(201,168,76,.2),
+    var(--shadow),
+    0 4px 16px rgba(0,0,0,.05);
+  border:1px solid var(--border);
+  animation:fadeUp .45s ease both;
+  position:relative;overflow:hidden;
+}
+.question-card::before {
+  content:'';position:absolute;top:0;right:0;
+  width:180px;height:180px;
+  background:radial-gradient(circle,rgba(201,168,76,.055) 0%,transparent 70%);
+  pointer-events:none;
+}
+body.ltr .question-card::before { right:auto;left:0; }
+
+.q-badge {
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.73rem;font-weight:700;letter-spacing:2px;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:14px;
+}
+.q-badge span { opacity:.5; }
+.q-icon { font-size:2.1rem;margin-bottom:10px;display:block; }
+.q-text {
+  font-family:'Amiri',serif;
+  font-size:clamp(1.28rem,3vw,1.58rem);
+  color:var(--deep);line-height:1.7;
+  margin-bottom:20px;
+}
+.q-context {
+  font-size:.87rem;color:var(--muted);
+  margin-bottom:28px;
+  padding:11px 16px;
+  background:rgba(15,52,96,.04);
+  border-radius:10px;
+  border-right:3px solid var(--gold);
+  line-height:1.7;
+}
+
+/* ── OPTIONS ── */
+.options{display:grid;gap:11px;}
+.option-btn {
+  background:rgba(255,255,255,.72);
+  border:1.5px solid rgba(201,168,76,.2);
+  border-radius:14px;
+  padding:15px 20px;
+  cursor:pointer;text-align:right;
+  font-family:'Tajawal',sans-serif;
+  font-size:.97rem;color:var(--text);
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+  display:flex;align-items:center;gap:13px;
+  position:relative;overflow:hidden;
+  line-height:1.5;
+}
+body.ltr .option-btn{font-family:'Lato',sans-serif;}
+.option-btn::after {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,.04));
+  opacity:0;transition:opacity .2s;
+}
+.option-btn:hover {
+  border-color:var(--gold);
+  background:rgba(201,168,76,.07);
+  transform:translateX(-5px);
+  box-shadow:0 4px 22px rgba(201,168,76,.15);
+}
+.option-btn:hover::after{opacity:1;}
+.option-btn.selected {
+  border-color:var(--mid);
+  background:rgba(15,52,96,.07);
+  color:var(--mid);font-weight:600;
+}
+.option-btn.selected .opt-indicator {
+  background:var(--mid);border-color:var(--mid);color:#fff;
+  transform:scale(1.05);
+}
+.opt-indicator {
+  min-width:30px;height:30px;border-radius:50%;
+  border:2px solid rgba(201,168,76,.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.73rem;font-weight:700;color:var(--gold);
+  transition:all .2s;flex-shrink:0;
+}
+.opt-text{flex:1;}
+
+/* ── NAV ── */
+.nav-btns {
+  display:flex;gap:14px;margin-top:34px;
+  justify-content:space-between;align-items:center;
+}
+.btn-next,.btn-back {
+  padding:14px 30px;border-radius:12px;
+  border:none;cursor:pointer;
+  font-size:.97rem;font-weight:600;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+}
+body.ltr .btn-next,body.ltr .btn-back{font-family:'Lato',sans-serif;}
+.btn-next {
+  background:linear-gradient(135deg,var(--mid),#1a4a7a);
+  color:#fff;flex:1;
+  box-shadow:0 4px 20px rgba(15,52,96,.28);
+}
+.btn-next:hover:not(:disabled) {
+  transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(15,52,96,.4);
+}
+.btn-next:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+.btn-back {
+  background:rgba(255,255,255,.85);
+  color:var(--muted);
+  border:1.5px solid rgba(0,0,0,.1);
+  min-width:90px;
+}
+.btn-back:hover{background:#fff;color:var(--text);}
+
+/* ── LOADING ── */
+#loading-screen {
+  position:fixed;inset:0;z-index:300;
+  background:linear-gradient(135deg,var(--deep),var(--mid));
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:28px;
+  transition:opacity .8s,visibility .8s;
+}
+#loading-screen.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.loading-orb {
+  width:84px;height:84px;border-radius:50%;
+  border:3px solid rgba(201,168,76,.25);
+  border-top-color:var(--gold);
+  animation:spin 1.2s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-title {
+  color:var(--cream);font-size:1.1rem;font-weight:300;
+  letter-spacing:1px;animation:breathe 2s ease-in-out infinite;
+}
+.loading-steps{display:flex;flex-direction:column;gap:9px;min-width:280px;}
+.loading-step {
+  font-size:.87rem;color:rgba(245,240,232,.45);
+  padding:9px 16px;border-radius:9px;
+  transition:all .4s;display:flex;align-items:center;gap:11px;
+}
+.loading-step.active{color:var(--gold-light);background:rgba(201,168,76,.1);}
+.loading-step.done{color:rgba(245,240,232,.65);}
+.step-dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex-shrink:0;}
+@keyframes breathe{0%,100%{opacity:.65;}50%{opacity:1;}}
+
+/* ── RESULT ── */
+#result-screen{display:none;}
+#result-screen.visible{display:block;animation:fadeUp .7s ease both;}
+
+.result-hero {
+  background:var(--card-bg);
+  border-radius:26px;padding:52px 48px;
+  text-align:center;margin-bottom:22px;
+  box-shadow:var(--shadow);border:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.result-hero::after {
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at top,rgba(201,168,76,.05) 0%,transparent 55%);
+  pointer-events:none;
+}
+.personality-icon {
+  font-size:4.2rem;display:block;
+  margin-bottom:18px;
+  animation:bounceIn .8s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes bounceIn{0%{transform:scale(0);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.personality-type {
+  font-family:'Amiri',serif;
+  font-size:clamp(1.85rem,4vw,2.5rem);
+  color:var(--deep);margin-bottom:10px;
+}
+body.ltr .personality-type{font-family:'Playfair Display',serif;}
+.personality-label {
+  display:inline-block;
+  background:linear-gradient(135deg,var(--mid),var(--gold));
+  color:#fff;padding:7px 22px;border-radius:99px;
+  font-size:.88rem;font-weight:600;margin-bottom:22px;
+  letter-spacing:.6px;
+}
+.result-summary {
+  font-family:'Amiri',serif;
+  font-size:1.06rem;line-height:1.85;
+  color:var(--text);max-width:600px;margin:0 auto;
+}
+body.ltr .result-summary{font-family:'Lato',sans-serif;font-size:1rem;}
+
+/* ── TRAITS GRID ── */
+.traits-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:16px;margin-bottom:22px;
+}
+.trait-card {
+  background:var(--card-bg);border-radius:18px;padding:24px;
+  box-shadow:0 4px 20px rgba(22,33,62,.07);
+  border:1px solid var(--border);
+  animation:fadeUp .5s ease both;
+}
+.trait-card:nth-child(2){animation-delay:.08s;}
+.trait-card:nth-child(3){animation-delay:.16s;}
+.trait-card:nth-child(4){animation-delay:.24s;}
+.trait-card:nth-child(5){animation-delay:.32s;}
+.trait-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.trait-icon{font-size:1.5rem;}
+.trait-value{font-size:1.3rem;font-weight:800;color:var(--deep);}
+.trait-name{font-size:.79rem;letter-spacing:.8px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;}
+.trait-bar-bg{height:6px;border-radius:99px;background:rgba(0,0,0,.07);overflow:hidden;}
+.trait-bar-fill {
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--mid),var(--gold));
+  transition:width 1.2s cubic-bezier(.34,1.56,.64,1);width:0%;
+}
+
+/* ── RESULT SECTIONS ── */
+.result-section {
+  background:var(--card-bg);border-radius:22px;
+  padding:34px 40px;margin-bottom:18px;
+  box-shadow:0 4px 20px rgba(22,33,62,.07);
+  border:1px solid var(--border);
+  animation:fadeUp .5s ease both;
+}
+.section-title {
+  font-family:'Amiri',serif;
+  font-size:1.3rem;color:var(--deep);
+  margin-bottom:18px;
+  display:flex;align-items:center;gap:11px;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(201,168,76,.2);
+}
+body.ltr .section-title{font-family:'Playfair Display',serif;}
+.section-title .sicon{font-size:1.2rem;}
+.list-items{list-style:none;display:flex;flex-direction:column;gap:11px;margin-top:4px;}
+.list-items li {
+  display:flex;align-items:flex-start;gap:11px;
+  font-size:.96rem;line-height:1.65;color:var(--text);
+}
+.list-items li .bullet{flex-shrink:0;margin-top:3px;font-size:.9rem;}
+.list-items.challenges li .bullet{color:var(--rose);}
+.list-items.strengths li .bullet{color:var(--gold);}
+
+.advice-box {
+  background:linear-gradient(135deg,rgba(15,52,96,.04),rgba(201,168,76,.05));
+  border:1px solid rgba(201,168,76,.28);
+  border-radius:14px;padding:22px 28px;margin-top:4px;
+  font-size:.98rem;line-height:1.9;
+  color:var(--text);font-style:italic;
+  font-family:'Amiri',serif;position:relative;
+}
+body.ltr .advice-box{font-family:'Georgia',serif;font-size:.96rem;}
+.advice-box::before {
+  content:'❝';position:absolute;top:-12px;right:22px;
+  font-size:2.2rem;color:var(--gold);line-height:1;font-style:normal;
+}
+
+.careers-list {
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;
+}
+.career-tag {
+  padding:8px 16px;border-radius:99px;
+  background:rgba(15,52,96,.06);
+  border:1px solid rgba(15,52,96,.12);
+  font-size:.88rem;color:var(--mid);font-weight:500;
+}
+
+/* ── COMPAT ── */
+.compat-grid {
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:12px;margin-top:16px;
+}
+.compat-card {
+  padding:18px 14px;border-radius:14px;text-align:center;
+}
+.compat-card.high{background:rgba(122,158,126,.1);border:1px solid rgba(122,158,126,.3);}
+.compat-card.mid {background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.28);}
+.compat-card.low {background:rgba(201,123,132,.08);border:1px solid rgba(201,123,132,.28);}
+.compat-pct{font-size:1.6rem;font-weight:800;color:var(--deep);}
+.compat-type{font-size:.82rem;color:var(--muted);margin-top:4px;font-weight:600;}
+.compat-label{font-size:.75rem;color:var(--muted);margin-top:2px;}
+
+/* ── RESTART / FOOTER ── */
+.btn-restart {
+  display:block;width:100%;
+  padding:18px;margin-top:28px;
+  background:linear-gradient(135deg,var(--mid),#1a4a7a);
+  color:#fff;border:none;border-radius:14px;
+  font-size:1.03rem;font-weight:700;cursor:pointer;
+  box-shadow:0 6px 28px rgba(15,52,96,.28);
+  transition:all .3s;
+}
+body.ltr .btn-restart{font-family:'Lato',sans-serif;}
+.btn-restart:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(15,52,96,.38);}
+
+.disclaimer {
+  text-align:center;font-size:.76rem;color:var(--muted);
+  margin-top:32px;padding:18px;
+  border-top:1px solid rgba(201,168,76,.15);
+  line-height:1.8;
+}
+
+/* ── INTRO ── */
+#intro-screen{animation:fadeUp .7s ease both;}
+.intro-card {
+  background:var(--card-bg);border-radius:26px;
+  padding:56px 52px;text-align:center;
+  box-shadow:var(--shadow);border:1px solid var(--border);
+}
+.intro-title {
+  font-family:'Amiri',serif;
+  font-size:clamp(1.65rem,4vw,2.2rem);
+  color:var(--deep);margin-bottom:16px;line-height:1.4;
+}
+body.ltr .intro-title{font-family:'Playfair Display',serif;}
+.intro-desc {
+  font-size:1rem;color:var(--muted);
+  line-height:1.88;max-width:520px;
+  margin:0 auto 36px;
+}
+.intro-features {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-bottom:40px;
+}
+.feature-item {
+  padding:22px 14px;border-radius:16px;
+  background:rgba(15,52,96,.03);
+  border:1px solid var(--border);
+}
+.feature-item .ficon{font-size:1.9rem;margin-bottom:9px;}
+.feature-item .ftitle{font-size:.92rem;font-weight:700;color:var(--deep);}
+.feature-item .fdesc{font-size:.77rem;color:var(--muted);margin-top:5px;line-height:1.5;}
+.btn-start {
+  display:inline-block;
+  padding:18px 56px;
+  background:linear-gradient(135deg,var(--mid),#1a4a7a);
+  color:#fff;border:none;border-radius:14px;
+  font-size:1.08rem;font-weight:700;cursor:pointer;
+  box-shadow:0 6px 28px rgba(15,52,96,.28);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+}
+body.ltr .btn-start{font-family:'Lato',sans-serif;}
+.btn-start:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 40px rgba(15,52,96,.38);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp  {from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .question-card{padding:28px 22px;}
+  .intro-card{padding:34px 22px;}
+  .intro-features{grid-template-columns:repeat(3,1fr);}
+  .result-hero{padding:34px 24px;}
+  .result-section{padding:26px 22px;}
+  .traits-grid{grid-template-columns:1fr 1fr;}
+  .lang-switcher{top:14px;left:12px;}
+  body.ltr .lang-switcher{left:auto;right:12px;}
+}
+@media(max-width:420px){
+  .intro-features{grid-template-columns:1fr;}
+  .traits-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="bg-lines"></div>
+
+<!-- LANG SWITCHER -->
+<div class="lang-switcher">
+  <button class="lang-btn active" id="btn-ar" onclick="setLang('ar')">العربية</button>
+  <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+</div>
+
+<!-- LOADING -->
+<div id="loading-screen" class="hidden">
+  <div class="loading-orb"></div>
+  <div class="loading-title" id="loading-title">جاري التحليل النفسي العميق...</div>
+  <div class="loading-steps" id="loading-steps"></div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-symbol">
+    <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+      <circle cx="19" cy="13" r="5.5" fill="rgba(255,255,255,0.92)"/>
+      <path d="M9 32c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="rgba(255,255,255,0.9)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="19" cy="19" r="17" stroke="rgba(201,168,76,0.5)" stroke-width="1" stroke-dasharray="4 3"/>
+    </svg>
+  </div>
+  <h1 id="header-title">د. نَفْس</h1>
+  <p class="subtitle" id="header-sub">تحليل الشخصية المعمّق · مبني على علم النفس الحديث</p>
+  <div class="divider">
+    <div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- INTRO -->
+  <div id="intro-screen">
+    <div class="intro-card">
+      <p class="intro-title" id="intro-title">اكتشف طبيعتك الحقيقية</p>
+      <p class="intro-desc" id="intro-desc">
+        يعتمد هذا التحليل على نماذج علم النفس الشخصاني، نظرية الـ Big Five، وأساليب التقييم النفسي المعتمدة. اجب بصدق للحصول على نتائج دقيقة.
+      </p>
+      <div class="intro-features">
+        <div class="feature-item">
+          <div class="ficon">🧠</div>
+          <div class="ftitle" id="f1t">١٢ سؤالاً</div>
+          <div class="fdesc" id="f1d">مُصاغ بعناية نفسية</div>
+        </div>
+        <div class="feature-item">
+          <div class="ficon">📊</div>
+          <div class="ftitle" id="f2t">٧ أبعاد</div>
+          <div class="fdesc" id="f2d">تحليل متعدد الطبقات</div>
+        </div>
+        <div class="feature-item">
+          <div class="ficon">🔒</div>
+          <div class="ftitle" id="f3t">خاص وسري</div>
+          <div class="fdesc" id="f3d">لا يُحفظ شيء</div>
+        </div>
+      </div>
+      <button class="btn-start" onclick="startQuiz()" id="btn-start-label">ابدأ التحليل الآن ←</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz-screen" style="display:none;">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-label" id="progress-label">السؤال 1 من 12</span>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-bar"></div></div>
+    </div>
+    <div id="question-container"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-screen"></div>
+
+</div>
+
+<script>
+// ════════════════════════════════════════════
+// TRANSLATIONS
+// ════════════════════════════════════════════
+const T = {
+  ar: {
+    headerTitle: 'د. نَفْس',
+    headerSub: 'تحليل الشخصية المعمّق · مبني على علم النفس الحديث',
+    introTitle: 'اكتشف طبيعتك الحقيقية',
+    introDesc: 'يعتمد هذا التحليل على نماذج علم النفس الشخصاني، نظرية الـ Big Five، وأساليب التقييم النفسي المعتمدة. اجب بصدق للحصول على نتائج دقيقة.',
+    f1t:'١٢ سؤالاً', f1d:'مُصاغ بعناية نفسية',
+    f2t:'٧ أبعاد',  f2d:'تحليل متعدد الطبقات',
+    f3t:'خاص وسري', f3d:'لا يُحفظ شيء',
+    startBtn: 'ابدأ التحليل الآن ←',
+    questionOf: (c,t) => `السؤال ${c+1} من ${t}`,
+    qLabel: (c,t) => `سؤال ${c+1} / ${t}`,
+    nextBtn: 'التالي →',
+    analyzeBtn: 'تحليل الشخصية ✦',
+    backBtn: '← السابق',
+    loadingTitle: 'جاري التحليل النفسي العميق...',
+    loadingSteps: ['تحليل أنماط الإجابات...','قياس الأبعاد الخمسة الكبرى...','تقييم الأساليب المعرفية...','استخراج السمات الجوهرية...','صياغة التقرير النفسي...'],
+    strengthsTitle: 'نقاط القوة الجوهرية',
+    challengesTitle: 'مجالات النمو والتطوير',
+    adviceTitle: 'التوصية النفسية',
+    careersTitle: 'المسارات المهنية المناسبة',
+    compatTitle: 'التوافق مع الشخصيات الأخرى',
+    restartBtn: '↩ إعادة الاختبار',
+    disclaimer: '⚕ هذا التحليل أداة استكشافية مبنية على نماذج نفسية معتمدة وليس تشخيصاً طبياً.\nللتقييم الكامل والدقيق، يُنصح بالتواصل مع أخصائي نفسي معتمد.',
+    traitNames: ['الانفتاح على التجربة','الضمير والمسؤولية','الانبساط الاجتماعي','المقبولية والتعاطف','الاستقرار العاطفي'],
+    compatHigh:'توافق ممتاز', compatMid:'توافق جيد', compatLow:'تكامل بالاختلاف',
+    percent: v => `${v}٪`,
+  },
+  en: {
+    headerTitle: 'Dr. Nafs',
+    headerSub: 'Deep Personality Analysis · Based on Modern Psychology',
+    introTitle: 'Discover Your True Nature',
+    introDesc: 'This analysis is grounded in personality psychology, the Big Five model, and validated psychological assessment methods. Answer honestly for the most accurate results.',
+    f1t:'12 Questions', f1d:'Carefully crafted',
+    f2t:'7 Dimensions', f2d:'Multi-layer analysis',
+    f3t:'Private & Safe', f3d:'Nothing is stored',
+    startBtn: 'Start Analysis →',
+    questionOf: (c,t) => `Question ${c+1} of ${t}`,
+    qLabel: (c,t) => `Question ${c+1} / ${t}`,
+    nextBtn: 'Next →',
+    analyzeBtn: 'Analyze Personality ✦',
+    backBtn: '← Back',
+    loadingTitle: 'Running deep psychological analysis...',
+    loadingSteps: ['Analyzing response patterns...','Measuring the Big Five dimensions...','Evaluating cognitive styles...','Extracting core traits...','Composing psychological report...'],
+    strengthsTitle: 'Core Strengths',
+    challengesTitle: 'Growth & Development Areas',
+    adviceTitle: 'Psychological Recommendation',
+    careersTitle: 'Suitable Career Paths',
+    compatTitle: 'Compatibility with Other Types',
+    restartBtn: '↩ Retake the Test',
+    disclaimer: '⚕ This analysis is an exploratory tool based on validated psychological models and is not a medical diagnosis.\nFor a complete and accurate assessment, consulting a licensed psychologist is recommended.',
+    traitNames: ['Openness to Experience','Conscientiousness','Extraversion','Agreeableness','Emotional Stability'],
+    compatHigh:'Excellent match', compatMid:'Good match', compatLow:'Complementary',
+    percent: v => `${v}%`,
+  }
+};
+
+// ════════════════════════════════════════════
+// QUESTIONS (bilingual)
+// ════════════════════════════════════════════
+const QUESTIONS_AR = [
+  { id:1, icon:'🌅',
+    text:'عندما تنتهي من يوم عمل مرهق، ماذا تفعل أولاً؟',
+    context:'طريقة استعادة الطاقة تكشف عن بُعد الانبساط والانطواء.',
+    opts:[
+      {text:'أتصل بأصدقاء وأخرج للتنفيس', score:{E:3}},
+      {text:'أجلس وحدي وأفعل شيئاً هادئاً', score:{I:3}},
+      {text:'أحتاج ساعة وحدة ثم يمكنني اللقاء بأحد', score:{I:1,E:1}},
+      {text:'أنام فوراً أو أمشي بمفردي', score:{I:2}}
+    ]
+  },
+  { id:2, icon:'🎯',
+    text:'حين تواجه مشكلة معقدة، كيف يعمل عقلك تلقائياً؟',
+    context:'أسلوب حل المشكلات يعكس التفضيل بين التفكير والشعور.',
+    opts:[
+      {text:'أحلل الموضوع منطقياً خطوة بخطوة', score:{T:3}},
+      {text:'أفكر في تأثيره على الناس أولاً', score:{F:3}},
+      {text:'أبحث عن حل إبداعي غير تقليدي', score:{N:2}},
+      {text:'أتبع ما نجح معي سابقاً', score:{S:2}}
+    ]
+  },
+  { id:3, icon:'💬',
+    text:'كيف تصف أسلوبك في التواصل مع الآخرين؟',
+    context:'أسلوب التواصل من أهم مؤشرات الشخصية الاجتماعية.',
+    opts:[
+      {text:'مباشر وصريح، لا أحب اللف والدوران', score:{T:2,E:1}},
+      {text:'حنون ومراعٍ لمشاعر الآخرين', score:{F:3}},
+      {text:'دبلوماسي أختار كلماتي بعناية', score:{F:1,N:1}},
+      {text:'أستمع أكثر مما أتكلم', score:{I:2}}
+    ]
+  },
+  { id:4, icon:'🗓️',
+    text:'كيف تخطط لمشروع أو رحلة جديدة؟',
+    context:'التنظيم والعفوية يعكسان محور الحكم والإدراك في الشخصية.',
+    opts:[
+      {text:'أضع جدولاً تفصيلياً ليوم بيوم', score:{J:3}},
+      {text:'أحدد الأهداف وأترك المرونة في التفاصيل', score:{J:1,P:1}},
+      {text:'أحب المفاجآت وأتكيف لحظة بلحظة', score:{P:3}},
+      {text:'أحضّر للأشياء المهمة فقط', score:{P:2}}
+    ]
+  },
+  { id:5, icon:'🌊',
+    text:'حين يتغير خطأ فجأة في آخر لحظة، كيف يكون رد فعلك؟',
+    context:'الاستجابة للتغيير المفاجئ تكشف مستوى الاستقرار العاطفي.',
+    opts:[
+      {text:'أنزعج كثيراً وأجد صعوبة في التكيف', score:{N2:3}},
+      {text:'يضايقني قليلاً لكنني أتكيف بسرعة', score:{N2:1}},
+      {text:'لا يهمني كثيراً، المرونة طبيعي', score:{C:1,P:1}},
+      {text:'أعيد الترتيب فوراً وأجد حلاً', score:{J:2,C:1}}
+    ]
+  },
+  { id:6, icon:'🔍',
+    text:'ماذا يعني لك التعلم؟',
+    context:'الدافعية للمعرفة تعكس الانفتاح على التجربة.',
+    opts:[
+      {text:'أحب المعلومات العملية التي أطبقها فوراً', score:{S:3}},
+      {text:'أنجذب للأفكار المجردة والنظريات', score:{N:3}},
+      {text:'أتعلم بالتجربة والخطأ', score:{S:1,P:1}},
+      {text:'أريد فهم "لماذا" قبل "كيف"', score:{N:2}}
+    ]
+  },
+  { id:7, icon:'👥',
+    text:'كيف تصف علاقاتك الاجتماعية؟',
+    context:'جودة العلاقات وعمقها من أبرز مؤشرات بنية الشخصية.',
+    opts:[
+      {text:'دائرة واسعة من المعارف والأصدقاء', score:{E:3}},
+      {text:'عدد قليل لكن العلاقة عميقة جداً', score:{I:3}},
+      {text:'أحب الناس لكنني أحتاج وقتاً وحيداً أيضاً', score:{I:1,E:1}},
+      {text:'العلاقات تُرهقني وأفضّل الاستقلالية', score:{I:2}}
+    ]
+  },
+  { id:8, icon:'⚡',
+    text:'في لحظات الضغط الشديد، أنت:',
+    context:'آليات التكيف تحت الضغط تعكس الاتزان العاطفي والنفسي.',
+    opts:[
+      {text:'تنهار وتشعر بالإرهاق الكامل', score:{N2:3}},
+      {text:'تحلل الوضع وتتصرف برودة', score:{T:2,C:2}},
+      {text:'تبحث عن الدعم من شخص تثق به', score:{F:2,E:1}},
+      {text:'تعزل نفسك حتى تستعيد توازنك', score:{I:2,C:1}}
+    ]
+  },
+  { id:9, icon:'🎨',
+    text:'ما الذي يجعلك تشعر بأنك "على طبيعتك"؟',
+    context:'حالة الانسجام الداخلي تكشف عن القيم الجوهرية.',
+    opts:[
+      {text:'حين أكون محاطاً بناس أحبهم وأسعدهم', score:{F:3,E:1}},
+      {text:'حين أنجز شيئاً مهماً أو أحل تحدياً', score:{T:2,C:1}},
+      {text:'حين أكون حراً وغير مقيد', score:{P:2,N:1}},
+      {text:'حين يكون كل شيء منظماً ومتوقعاً', score:{J:2}}
+    ]
+  },
+  { id:10, icon:'🌙',
+    text:'في وقت الفراغ الحر الكامل، ماذا تختار؟',
+    context:'أنشطة وقت الفراغ الحقيقية تعكس الشخصية الجوهرية.',
+    opts:[
+      {text:'تنظيم البيت وترتيب الأمور المؤجلة', score:{J:2,S:1}},
+      {text:'قراءة أو مشاهدة شيء يستفزك فكرياً', score:{N:2,I:1}},
+      {text:'اللقاء بأشخاص وقضاء وقت اجتماعي', score:{E:3}},
+      {text:'شيء إبداعي أو استكشاف مكان جديد', score:{N:2,P:1}}
+    ]
+  },
+  { id:11, icon:'🪞',
+    text:'ما أكثر ما تنتقد نفسك بسببه؟',
+    context:'مواطن النقد الذاتي تكشف المعتقدات الداخلية العميقة.',
+    opts:[
+      {text:'مشاعري الزائدة وحساسيتي', score:{F:2,N2:1}},
+      {text:'عدم التنظيم وتأجيل الأمور', score:{P:2}},
+      {text:'صعوبة التعبير عن مشاعري للآخرين', score:{I:2,T:1}},
+      {text:'تحليلي المفرط وصعوبة أخذ القرار', score:{N:2,T:1}}
+    ]
+  },
+  { id:12, icon:'🌟',
+    text:'ما الذي تريد أن يُقال عنك بعد غيابك؟',
+    context:'القيمة التي نريد تركها تعكس أعمق طبقات الهوية النفسية.',
+    opts:[
+      {text:'كان إنساناً طيباً أسعد كل من حوله', score:{F:3}},
+      {text:'كان ناجحاً وحقق ما خطط له', score:{T:2,J:1}},
+      {text:'كان ملهماً وفريداً وترك أثراً', score:{N:3}},
+      {text:'كان صادقاً يمكن الاعتماد عليه', score:{S:2,J:1}}
+    ]
+  }
+];
+
+const QUESTIONS_EN = [
+  { id:1, icon:'🌅',
+    text:'After an exhausting workday, what do you do first?',
+    context:'How you recharge reveals your introversion/extraversion dimension.',
+    opts:[
+      {text:'Call friends or go out to unwind', score:{E:3}},
+      {text:'Sit alone and do something quiet I enjoy', score:{I:3}},
+      {text:'Need an hour alone, then I can see people', score:{I:1,E:1}},
+      {text:'Go straight to sleep or walk alone', score:{I:2}}
+    ]
+  },
+  { id:2, icon:'🎯',
+    text:'When facing a complex problem, how does your mind naturally work?',
+    context:'Problem-solving style reveals thinking vs. feeling preference.',
+    opts:[
+      {text:'I analyze it logically, step by step', score:{T:3}},
+      {text:'I first think about its impact on people', score:{F:3}},
+      {text:'I look for a creative, unconventional solution', score:{N:2}},
+      {text:'I follow what worked for me before', score:{S:2}}
+    ]
+  },
+  { id:3, icon:'💬',
+    text:'How would you describe your communication style?',
+    context:'Communication style is one of the key indicators of social personality.',
+    opts:[
+      {text:'Direct and frank — I dislike beating around the bush', score:{T:2,E:1}},
+      {text:'Warm and considerate of others\' feelings', score:{F:3}},
+      {text:'Diplomatic — I choose my words carefully', score:{F:1,N:1}},
+      {text:'I listen far more than I speak', score:{I:2}}
+    ]
+  },
+  { id:4, icon:'🗓️',
+    text:'How do you plan a new project or trip?',
+    context:'Organization vs. spontaneity reflects the Judging/Perceiving axis.',
+    opts:[
+      {text:'I create a detailed day-by-day schedule', score:{J:3}},
+      {text:'I set goals and leave room for flexibility', score:{J:1,P:1}},
+      {text:'I love surprises and adapt moment by moment', score:{P:3}},
+      {text:'I only prepare the essentials', score:{P:2}}
+    ]
+  },
+  { id:5, icon:'🌊',
+    text:'When plans change suddenly at the last minute, your reaction is:',
+    context:'Response to sudden change reveals emotional stability level.',
+    opts:[
+      {text:'I get very upset and struggle to adjust', score:{N2:3}},
+      {text:'It bothers me a little but I adapt quickly', score:{N2:1}},
+      {text:'It doesn\'t bother me much — I\'m flexible', score:{C:1,P:1}},
+      {text:'I immediately reorganize and find a solution', score:{J:2,C:1}}
+    ]
+  },
+  { id:6, icon:'🔍',
+    text:'What does learning mean to you?',
+    context:'Motivation for knowledge reflects openness to experience.',
+    opts:[
+      {text:'I like practical info I can apply immediately', score:{S:3}},
+      {text:'I\'m drawn to abstract ideas and theories', score:{N:3}},
+      {text:'I learn through trial and error', score:{S:1,P:1}},
+      {text:'I want to understand "why" before "how"', score:{N:2}}
+    ]
+  },
+  { id:7, icon:'👥',
+    text:'How would you describe your social relationships?',
+    context:'The depth and quality of relationships is a key personality indicator.',
+    opts:[
+      {text:'A wide circle of friends and acquaintances', score:{E:3}},
+      {text:'A small circle with very deep connections', score:{I:3}},
+      {text:'I enjoy people but also need alone time', score:{I:1,E:1}},
+      {text:'Relationships drain me — I prefer independence', score:{I:2}}
+    ]
+  },
+  { id:8, icon:'⚡',
+    text:'Under intense pressure, you tend to:',
+    context:'Coping mechanisms reveal emotional balance and resilience.',
+    opts:[
+      {text:'Break down and feel completely overwhelmed', score:{N2:3}},
+      {text:'Analyze the situation and act calmly', score:{T:2,C:2}},
+      {text:'Seek support from someone you trust', score:{F:2,E:1}},
+      {text:'Isolate yourself until you regain balance', score:{I:2,C:1}}
+    ]
+  },
+  { id:9, icon:'🎨',
+    text:'What makes you feel most like yourself?',
+    context:'Inner harmony reveals core values.',
+    opts:[
+      {text:'When surrounded by loved ones I\'m making happy', score:{F:3,E:1}},
+      {text:'When I accomplish something meaningful', score:{T:2,C:1}},
+      {text:'When I\'m free with no constraints', score:{P:2,N:1}},
+      {text:'When everything is organized and predictable', score:{J:2}}
+    ]
+  },
+  { id:10, icon:'🌙',
+    text:'With completely free time, what do you choose?',
+    context:'True leisure activities reflect core personality.',
+    opts:[
+      {text:'Organize my space or tackle postponed tasks', score:{J:2,S:1}},
+      {text:'Read or watch something intellectually stimulating', score:{N:2,I:1}},
+      {text:'Meet people and spend time socializing', score:{E:3}},
+      {text:'Something creative or exploring a new place', score:{N:2,P:1}}
+    ]
+  },
+  { id:11, icon:'🪞',
+    text:'What do you criticize yourself for most?',
+    context:'Self-criticism reveals deep inner beliefs.',
+    opts:[
+      {text:'Being overly emotional and sensitive', score:{F:2,N2:1}},
+      {text:'Being disorganized and procrastinating', score:{P:2}},
+      {text:'Struggling to express my feelings to others', score:{I:2,T:1}},
+      {text:'Over-analyzing and struggling to decide', score:{N:2,T:1}}
+    ]
+  },
+  { id:12, icon:'🌟',
+    text:'What would you want to be remembered for?',
+    context:'The legacy we wish to leave reflects the deepest layers of our identity.',
+    opts:[
+      {text:'Being a kind person who brought happiness to others', score:{F:3}},
+      {text:'Being successful and achieving my goals', score:{T:2,J:1}},
+      {text:'Being inspiring, unique, and leaving a mark', score:{N:3}},
+      {text:'Being honest and someone others could rely on', score:{S:2,J:1}}
+    ]
+  }
+];
+
+// ════════════════════════════════════════════
+// PERSONALITY TYPES (bilingual)
+// ════════════════════════════════════════════
+const TYPES = {
+  ENFJ: {
+    ar: { name:'القائد الملهم', label:'الشخصية الكارزمية',
+      summary:'أنتَ من النوع الذي يُضيء الغرف بوجوده. لديك قدرة فطرية على فهم الناس والتواصل معهم على المستوى العاطفي العميق.',
+      strengths:['تعاطف استثنائي وقدرة على الاستماع الحقيقي','كارزما طبيعية تجذب الناس إليك','مهارات تواصل متقدمة ودبلوماسية','رؤية واضحة وقدرة على تحفيز الفريق','التزام عميق بالقيم الإنسانية'],
+      challenges:['تضع احتياجات الآخرين فوق احتياجاتك','تعاني من صعوبة في قول "لا"','أحياناً تتحمل المسؤولية أكثر مما ينبغي'],
+      advice:'عزيزي القائد الملهم، قوتك الكبرى هي حنانك، لكن لا تنسَ أنك تستحق نفس الرعاية التي تمنحها. رتّب الحدود الصحية مع الآخرين وتذكر أن العناية بنفسك ليست أنانية، بل ضرورية لاستمرار عطائك.',
+      careers:['التعليم والتدريس','الإرشاد والاستشارة','القيادة التنظيمية','العمل الاجتماعي'] },
+    en: { name:'The Inspiring Leader', label:'The Charismatic Personality',
+      summary:'You light up every room you enter. You have a natural gift for understanding people and connecting with them on a deep emotional level.',
+      strengths:['Exceptional empathy and genuine listening ability','Natural charisma that draws people to you','Advanced communication and diplomatic skills','Clear vision and ability to motivate teams','Deep commitment to human values'],
+      challenges:['You place others\' needs above your own','Difficulty saying "no"','Sometimes take on more responsibility than needed'],
+      advice:'Dear Inspiring Leader, your greatest strength is your warmth — but don\'t forget that you deserve the same care you give others. Set healthy boundaries and remember that self-care is not selfish; it\'s essential for sustaining your generosity.',
+      careers:['Education & Training','Counseling & Consulting','Organizational Leadership','Social Work'] }
+  },
+  INTJ: {
+    ar: { name:'المهندس الاستراتيجي', label:'العقل الاستراتيجي',
+      summary:'عقلك يعمل كآلة استراتيجية دقيقة. ترى الأنماط حيث لا يراها الآخرون، وتخطط لعشر خطوات إلى الأمام.',
+      strengths:['تفكير استراتيجي عميق ومنهجي','استقلالية ذهنية وجرأة على الأفكار الجديدة','قدرة عالية على التحليل والنقد البنّاء','التزام بالمعرفة والتطوير الذاتي','كفاءة وإنتاجية عالية'],
+      challenges:['صعوبة في التعبير العاطفي وبناء العلاقات الحميمة','يميل للكمالية المُرهِقة','قد يبدو بارداً أو متعالياً للآخرين'],
+      advice:'أيها المهندس الاستراتيجي، عقلك نعمة نادرة، لكن العواطف ليست ضعفاً بل معلومات ثمينة. استثمر وقتاً في بناء روابط إنسانية حقيقية.',
+      careers:['الهندسة والعلوم','الإدارة الاستراتيجية','البحث العلمي','ريادة الأعمال التقنية'] },
+    en: { name:'The Strategic Architect', label:'The Strategic Mind',
+      summary:'Your mind operates like a precision-engineered machine. You see patterns others miss and plan ten steps ahead.',
+      strengths:['Deep and systematic strategic thinking','Intellectual independence and boldness','High capacity for analysis and constructive criticism','Commitment to knowledge and self-improvement','High efficiency and productivity'],
+      challenges:['Difficulty with emotional expression and intimacy','Tendency toward exhausting perfectionism','Can appear cold or distant to others'],
+      advice:'Dear Strategic Architect, your intellect is a rare gift — but emotions are not weakness; they are valuable data. Invest time in building genuine human connections; the right people will be your best partners.',
+      careers:['Engineering & Science','Strategic Management','Research & Academia','Tech Entrepreneurship'] }
+  },
+  ENFP: {
+    ar: { name:'المستكشف الإبداعي', label:'روح الإلهام والإبداع',
+      summary:'أنت تجسيد للطاقة الإبداعية المنطلقة. تجد إمكانيات في كل مكان، وتحمل حماساً معدياً للأفكار والناس.',
+      strengths:['خيال ثري وإبداع لا حدود له','حماس معدٍ ومقدرة على إلهام الآخرين','تعاطف حقيقي وفهم وجهات النظر المختلفة','مرونة وقدرة عالية على التكيف','شغف حقيقي بالاستكشاف والتعلم'],
+      challenges:['صعوبة في الإنهاء والمتابعة','كثرة الأفكار قد تُشتت التركيز','يتأثر بالنقد أكثر مما يبدو'],
+      advice:'يا روح الإبداع، عالمك الداخلي الثري هو كنزك الأكبر. الحل ليس في كبح طاقتك بل في بناء هيكل خفيف يساعدك على إتمام ما تبدأه.',
+      careers:['الفنون الإبداعية','التسويق والإعلام','التدريب والتطوير','الصحافة والكتابة'] },
+    en: { name:'The Creative Explorer', label:'Spirit of Inspiration',
+      summary:'You embody boundless creative energy. You see possibilities everywhere and carry an infectious enthusiasm for ideas and people.',
+      strengths:['Rich imagination and limitless creativity','Infectious enthusiasm and ability to inspire','Genuine empathy and understanding of diverse perspectives','High flexibility and adaptability','True passion for exploration and learning'],
+      challenges:['Difficulty finishing and following through','An overflow of ideas can scatter focus','More affected by criticism than it appears'],
+      advice:'Dear Creative Explorer, your rich inner world is your greatest treasure. The solution isn\'t to suppress your energy but to build a light structure that helps you complete what you start.',
+      careers:['Creative Arts','Marketing & Media','Training & Development','Journalism & Writing'] }
+  },
+  INFJ: {
+    ar: { name:'الحكيم الحدسي', label:'النوع الأكثر ندرةً',
+      summary:'تمتلك عمقاً نادراً يجعلك ترى تحت السطح. تحمل رؤى واضحة عن الناس والمواقف، وتجمع بين المثالية الصادقة والفهم الإنساني العميق.',
+      strengths:['بصيرة حدسية استثنائية للناس والمواقف','التزام عميق بالقيم والمبادئ','إبداع منظم موجّه نحو هدف','دفء إنساني حقيقي مع عمق فكري','قدرة على رؤية الإمكانات في الآخرين'],
+      challenges:['يرفض المساومة على قيمه مما يسبب صراعاً','الكمالية والتوقعات العالية','يحمل احتياجات الآخرين بثقل شديد'],
+      advice:'أيها الحكيم النادر، رؤيتك للعالم هدية قل نظيرها. لكن تذكر أن من واجبك نحو نفسك أن تحمي طاقتك وتضع حدوداً.',
+      careers:['الطب النفسي والإرشاد','الكتابة والأدب','العمل التطوعي والإنساني','الفلسفة والتعليم'] },
+    en: { name:'The Intuitive Sage', label:'The Rarest Type',
+      summary:'You possess a rare depth that lets you see beneath the surface. You hold clear insight into people and situations, blending sincere idealism with deep human understanding.',
+      strengths:['Exceptional intuitive insight into people and situations','Deep commitment to values and principles','Organized creativity directed toward purpose','Genuine warmth paired with intellectual depth','Ability to see potential in others'],
+      challenges:['Refuses to compromise values, which can cause conflict','Perfectionism and high expectations','Carries others\' burdens with great weight'],
+      advice:'Dear Rare Sage, your worldview is a rare gift. But remember it is your duty to yourself to protect your energy and set boundaries. Not everyone can access your depth — and that is beautiful.',
+      careers:['Psychology & Counseling','Writing & Literature','Humanitarian Work','Philosophy & Education'] }
+  },
+  ISTP: {
+    ar: { name:'الحرفي العملي', label:'المحلل الهادئ',
+      summary:'هادئ بالخارج، عميق بالداخل. تتعامل مع الحياة بمنطق هادئ وكفاءة نادرة. تجيد إيجاد الحلول العملية حيث يتعثر غيرك.',
+      strengths:['هدوء وبرود في المواقف الصعبة','تفكير منطقي وتحليل سريع','استقلالية ومرونة عالية','مهارات تقنية وعملية متميزة','صدق وواقعية في التقييم'],
+      challenges:['صعوبة في التعبير عن المشاعر والاحتياجات','قد يبدو منعزلاً أو لامبالياً','يفضل الفعل على التخطيط المسبق'],
+      advice:'أيها الحرفي الهادئ، قوتك في هدوئك وعقلانيتك. العالم يحتاج إلى ثباتك في الأوقات الصعبة. فقط تذكر أن مشاركة بعض مما يدور في داخلك ستعمق علاقاتك بشكل كبير.',
+      careers:['الهندسة والتقنية','الطوارئ والأمن','الطيران والعلوم التطبيقية','الأبحاث الجنائية'] },
+    en: { name:'The Practical Craftsman', label:'The Quiet Analyst',
+      summary:'Calm on the outside, deep on the inside. You approach life with quiet logic and rare efficiency, finding practical solutions where others stumble.',
+      strengths:['Calm and composure in difficult situations','Logical thinking and rapid analysis','High independence and flexibility','Excellent technical and practical skills','Honesty and realism in assessment'],
+      challenges:['Difficulty expressing feelings and needs','Can appear withdrawn or indifferent','Prefers action over advance planning'],
+      advice:'Dear Quiet Craftsman, your strength is in your calm and rationality. The world needs your steadiness in hard times. Just remember that sharing some of what goes on inside you will deepen your relationships enormously.',
+      careers:['Engineering & Technology','Emergency Services & Security','Aviation & Applied Science','Forensic Research'] }
+  },
+  ESFJ: {
+    ar: { name:'المعطاء الاجتماعي', label:'قلب المجموعة',
+      summary:'أنت الشخص الذي يجعل المجموعة تتماسك. طاقتك الإيجابية ودفاعك عن من تحب من أبرز سماتك. تجد سعادتك في رعاية الآخرين.',
+      strengths:['إحساس قوي بالمسؤولية والالتزام','مهارات تنظيمية ممتازة','دفء إنساني حقيقي وكرم بالوقت','قدرة على توحيد المجموعات','وفاء واستقرار في العلاقات'],
+      challenges:['يتأثر كثيراً بآراء الآخرين','صعوبة في التعامل مع الصراع','قد يهمل احتياجاته في سبيل إسعاد الآخرين'],
+      advice:'يا قلب المجموعة الدافئ، رعايتك للآخرين جميلة، لكن تذكر أن كوباً فارغاً لا يروي أحداً. خصص وقتاً لنفسك وتعلم أن رضاك الشخصي لا يتوقف على موافقة الجميع.',
+      careers:['التمريض والرعاية الصحية','التعليم والتربية','الموارد البشرية','إدارة الفعاليات'] },
+    en: { name:'The Social Giver', label:'The Heart of the Group',
+      summary:'You are the person who holds the group together. Your positive energy and fierce loyalty to those you love are your most prominent traits.',
+      strengths:['Strong sense of responsibility and commitment','Excellent organizational skills','Genuine warmth and generosity with time','Ability to unify groups','Loyalty and stability in relationships'],
+      challenges:['Highly affected by others\' opinions','Difficulty handling conflict','May neglect own needs to please others'],
+      advice:'Dear Warm Heart, your care for others is beautiful — but remember an empty cup cannot pour. Set time aside for yourself and learn that your personal fulfillment does not depend on everyone\'s approval.',
+      careers:['Nursing & Healthcare','Education & Childcare','Human Resources','Event Management'] }
+  }
+};
+
+// ════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════
+let lang = 'ar';
+let QUESTIONS = QUESTIONS_AR;
+let current = 0;
+let answers = [];
+let scores = {E:0,I:0,T:0,F:0,N:0,S:0,J:0,P:0,C:0,N2:0};
+
+// ════════════════════════════════════════════
+// LANG SWITCH
+// ════════════════════════════════════════════
+function setLang(l) {
+  lang = l;
+  QUESTIONS = l === 'ar' ? QUESTIONS_AR : QUESTIONS_EN;
+  const html = document.getElementById('html-root');
+  const body = document.body;
+
+  if (l === 'en') {
+    html.setAttribute('lang','en');
+    html.setAttribute('dir','ltr');
+    body.classList.add('ltr');
+  } else {
+    html.setAttribute('lang','ar');
+    html.setAttribute('dir','rtl');
+    body.classList.remove('ltr');
+  }
+
+  document.getElementById('btn-ar').classList.toggle('active', l==='ar');
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+
+  const t = T[l];
+  document.getElementById('header-title').textContent = t.headerTitle;
+  document.getElementById('header-sub').textContent   = t.headerSub;
+  document.getElementById('intro-title').textContent  = t.introTitle;
+  document.getElementById('intro-desc').textContent   = t.introDesc;
+  document.getElementById('f1t').textContent = t.f1t; document.getElementById('f1d').textContent = t.f1d;
+  document.getElementById('f2t').textContent = t.f2t; document.getElementById('f2d').textContent = t.f2d;
+  document.getElementById('f3t').textContent = t.f3t; document.getElementById('f3d').textContent = t.f3d;
+  document.getElementById('btn-start-label').textContent = t.startBtn;
+  document.title = l==='ar' ? 'د. نفس — تحليل الشخصية' : 'Dr. Nafs — Personality Analysis';
+
+  const quiz = document.getElementById('quiz-screen');
+  if (quiz.style.display !== 'none') {
+    answers = []; current = 0;
+    scores = {E:0,I:0,T:0,F:0,N:0,S:0,J:0,P:0,C:0,N2:0};
+    renderQuestion();
+  }
+  const result = document.getElementById('result-screen');
+  if (result.classList.contains('visible')) {
+    result.classList.remove('visible');
+    result.innerHTML = '';
+    showResult();
+  }
+}
+
+// ════════════════════════════════════════════
+// QUIZ
+// ════════════════════════════════════════════
+function startQuiz() {
+  document.getElementById('intro-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[current];
+  const t = T[lang];
+  const pct = Math.round((current / QUESTIONS.length) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = t.percent(pct);
+  document.getElementById('progress-label').textContent = t.questionOf(current, QUESTIONS.length);
+
+  const saved = answers[current];
+  const isLast = current === QUESTIONS.length - 1;
+  const letters = ['A','B','C','D'];
+
+  const html = `
+    <div class="question-card">
+      <div class="q-badge">
+        <span>${t.qLabel(current, QUESTIONS.length)}</span>
+      </div>
+      <span class="q-icon">${q.icon}</span>
+      <div class="q-text">${q.text}</div>
+      <div class="q-context">${q.context}</div>
+      <div class="options">
+        ${q.opts.map((o,i) => `
+          <button class="option-btn ${saved===i?'selected':''}" onclick="selectOption(${i})">
+            <div class="opt-indicator">${letters[i]}</div>
+            <div class="opt-text">${o.text}</div>
+          </button>`).join('')}
+      </div>
+      <div class="nav-btns">
+        ${current > 0
+          ? `<button class="btn-back" onclick="goBack()">${t.backBtn}</button>`
+          : '<div></div>'}
+        <button class="btn-next" id="btn-next" onclick="goNext()" ${saved===undefined?'disabled':''}>
+          ${isLast ? t.analyzeBtn : t.nextBtn}
+        </button>
+      </div>
+    </div>`;
+  document.getElementById('question-container').innerHTML = html;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function selectOption(idx) {
+  answers[current] = idx;
+  document.querySelectorAll('.option-btn').forEach((b,i) => b.classList.toggle('selected', i===idx));
+  document.getElementById('btn-next').disabled = false;
+}
+
+function goNext() {
+  if (answers[current] === undefined) return;
+  const sc = QUESTIONS[current].opts[answers[current]].score;
+  Object.entries(sc).forEach(([k,v]) => { scores[k] = (scores[k]||0)+v; });
+  if (current < QUESTIONS.length-1) { current++; renderQuestion(); }
+  else showLoading();
+}
+
+function goBack() {
+  if (current > 0) { current--; renderQuestion(); }
+}
+
+// ════════════════════════════════════════════
+// LOADING
+// ════════════════════════════════════════════
+function showLoading() {
+  document.getElementById('quiz-screen').style.display = 'none';
+  const ls = document.getElementById('loading-screen');
+  ls.classList.remove('hidden');
+  const t = T[lang];
+  document.getElementById('loading-title').textContent = t.loadingTitle;
+  const steps = t.loadingSteps;
+  document.getElementById('loading-steps').innerHTML = steps.map((s,i) =>
+    `<div class="loading-step" id="ls-${i}"><div class="step-dot"></div>${s}</div>`
+  ).join('');
+
+  let i = 0;
+  const iv = setInterval(() => {
+    if (i > 0) document.getElementById(`ls-${i-1}`)?.classList.replace('active','done');
+    if (i < steps.length) { document.getElementById(`ls-${i}`)?.classList.add('active'); i++; }
+    else {
+      clearInterval(iv);
+      setTimeout(() => { ls.classList.add('hidden'); showResult(); }, 600);
+    }
+  }, 700);
+}
+
+// ════════════════════════════════════════════
+// RESULT
+// ════════════════════════════════════════════
+function getType() {
+  const code = (scores.E>=scores.I?'E':'I')+(scores.N>=scores.S?'N':'S')+(scores.T>=scores.F?'T':'F')+(scores.J>=scores.P?'J':'P');
+  if (TYPES[code]) return code;
+  const fb = ['ENFJ','INTJ','ENFP','INFJ','ISTP','ESFJ'];
+  for (const f of fb) if (code[0]===f[0]||code[2]===f[2]||code[3]===f[3]) return f;
+  return 'INFJ';
+}
+
+function calcTraits() {
+  return [
+    Math.min(100, Math.round((scores.N||0)*6.5)),
+    Math.min(100, Math.max(20, Math.round((scores.J||0)*7+(scores.C||0)*4))),
+    Math.min(100, Math.max(10, Math.round((scores.E||0)*8))),
+    Math.min(100, Math.max(20, Math.round((scores.F||0)*7))),
+    Math.min(100, Math.max(10, 100-Math.round((scores.N2||0)*15)))
+  ];
+}
+
+function showResult() {
+  const typeCode = getType();
+  const td = TYPES[typeCode][lang];
+  const t  = T[lang];
+  const traitValues = calcTraits();
+  const traitIcons  = ['🌀','📐','🌞','🤝','⚓'];
+
+  const compatType = {
+    ENFJ:[{type:'INFP',pct:95},{type:'ENTP',pct:88},{type:'INTJ',pct:72}],
+    INTJ:[{type:'ENFP',pct:93},{type:'ENTP',pct:85},{type:'INFJ',pct:80}],
+    ENFP:[{type:'INTJ',pct:93},{type:'INFJ',pct:87},{type:'ENTJ',pct:79}],
+    INFJ:[{type:'ENFP',pct:90},{type:'ENTP',pct:84},{type:'INTJ',pct:80}],
+    ISTP:[{type:'ESTJ',pct:88},{type:'ENTJ',pct:82},{type:'ESFJ',pct:75}],
+    ESFJ:[{type:'ISFP',pct:91},{type:'INFP',pct:85},{type:'ISTJ',pct:80}]
+  };
+  const compat = compatType[typeCode] || [];
+
+  const compatHTML = compat.map(c => {
+    const cls = c.pct>=90?'high':c.pct>=75?'mid':'low';
+    const lbl = c.pct>=90?t.compatHigh:c.pct>=75?t.compatMid:t.compatLow;
+    return `<div class="compat-card ${cls}">
+      <div class="compat-pct">${t.percent(c.pct)}</div>
+      <div class="compat-type">${c.type}</div>
+      <div class="compat-label">${lbl}</div>
+    </div>`;
+  }).join('');
+
+  const traitsHTML = traitValues.map((v,i) => `
+    <div class="trait-card">
+      <div class="trait-header">
+        <span class="trait-icon">${traitIcons[i]}</span>
+        <span class="trait-value">${t.percent(v)}</span>
+      </div>
+      <div class="trait-name">${t.traitNames[i]}</div>
+      <div class="trait-bar-bg"><div class="trait-bar-fill" data-width="${v}"></div></div>
+    </div>`).join('');
+
+  const careersHTML = td.careers.map(c => `<span class="career-tag">${c}</span>`).join('');
+
+  const html = `
+    <div class="result-hero">
+      <span class="personality-icon">${TYPES[typeCode].ar.icon || '🌟'}</span>
+      <div class="personality-type">${td.name}</div>
+      <div class="personality-label">${typeCode} · ${td.label}</div>
+      <p class="result-summary">${td.summary}</p>
+    </div>
+
+    <div class="traits-grid">${traitsHTML}</div>
+
+    <div class="result-section">
+      <div class="section-title"><span class="sicon">✦</span>${t.strengthsTitle}</div>
+      <ul class="list-items strengths">
+        ${td.strengths.map(s=>`<li><span class="bullet">✦</span><span>${s}</span></li>`).join('')}
+      </ul>
+    </div>
+
+    <div class="result-section">
+      <div class="section-title"><span class="sicon">◇</span>${t.challengesTitle}</div>
+      <ul class="list-items challenges">
+        ${td.challenges.map(c=>`<li><span class="bullet">◇</span><span>${c}</span></li>`).join('')}
+      </ul>
+    </div>
+
+    <div class="result-section">
+      <div class="section-title"><span class="sicon">🩺</span>${t.adviceTitle}</div>
+      <div class="advice-box">${td.advice}</div>
+    </div>
+
+    <div class="result-section">
+      <div class="section-title"><span class="sicon">💼</span>${t.careersTitle}</div>
+      <div class="careers-list">${careersHTML}</div>
+    </div>
+
+    <div class="result-section">
+      <div class="section-title"><span class="sicon">🤝</span>${t.compatTitle}</div>
+      <div class="compat-grid">${compatHTML}</div>
+    </div>
+
+    <button class="btn-restart" onclick="restartQuiz()">${t.restartBtn}</button>
+    <div class="disclaimer">${t.disclaimer.replace('\n','<br>')}</div>
+  `;
+
+  const el = document.getElementById('result-screen');
+  el.innerHTML = html;
+  el.classList.add('visible');
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  setTimeout(() => {
+    document.querySelectorAll('.trait-bar-fill').forEach(b => { b.style.width = b.dataset.width + '%'; });
+  }, 250);
+}
+
+function restartQuiz() {
+  current = 0; answers = [];
+  scores = {E:0,I:0,T:0,F:0,N:0,S:0,J:0,P:0,C:0,N2:0};
+  const el = document.getElementById('result-screen');
+  el.classList.remove('visible'); el.innerHTML = '';
+  document.getElementById('quiz-screen').style.display = 'block';
+  renderQuestion();
+}
+</script>
+</body>
+</html>
